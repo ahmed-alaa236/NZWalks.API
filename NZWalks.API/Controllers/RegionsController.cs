@@ -4,11 +4,120 @@ using Microsoft.EntityFrameworkCore;
 using NZWalks.API.DTOS.Regions;
 using NZWalks.API.Models.Domain;
 using System.Linq.Expressions;
-
+using NZWalks.API.Repositories;
 
 
 namespace NZWalks.API.Controllers;
 
+
+
+[ApiController]
+[Route("api/[controller]")]
+public class RegionsController(
+    IRegionRepository regionRepository
+) : ControllerBase
+{
+    private static readonly Expression<Func<Region, RegionDto>> // Expression tree to convert domain model to DTO
+        ToDtoExpression = r => new RegionDto
+        {
+            Id = r.Id,
+            Code = r.Code,
+            Name = r.Name,
+            RegionImageUrl = r.RegionImageUrl
+        };
+
+    private static readonly Func<Region, RegionDto> ToDto =
+        ToDtoExpression.Compile();
+
+    // GET: api/regions
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var regions = await regionRepository.GetAllAsync();
+
+        var regionDtos = regions.Select(ToDto).ToList();
+
+        return Ok(regionDtos);
+    }
+
+    // GET: api/regions/{id}
+    [HttpGet("{id:guid}")]
+    public async Task<IActionResult> GetById([FromRoute] Guid id)
+    {
+        var region = await regionRepository.GetByIdAsync(id);
+
+        if (region is null)
+            return NotFound();
+
+        return Ok(ToDto(region));
+    }
+
+    // POST: api/regions
+    [HttpPost]
+    public async Task<IActionResult> Create(
+        [FromBody] AddRegionRequestDto request)
+    {
+        var region = new Region
+        {
+            Code = request.Code,
+            Name = request.Name,
+            RegionImageUrl = request.RegionImageUrl
+        };
+
+        await regionRepository.CreateAsync(region);
+
+        var dto = ToDto(region);
+
+        return CreatedAtAction(
+            nameof(GetById),
+            new { id = dto.Id },
+            dto
+        );
+    }
+
+    // PUT: api/regions/{id}
+    [HttpPut("{id:guid}")]
+    public async Task<IActionResult> Update(
+        [FromRoute] Guid id,
+        [FromBody] UpdateRegionRequestDto request)
+    {
+        var updatedRegion = new Region
+        {
+            Code = request.Code,
+            Name = request.Name,
+            RegionImageUrl = request.RegionImageUrl
+        };
+
+        var region = await regionRepository.UpdateAsync(id, updatedRegion);
+
+        if (region is null)
+            return NotFound();
+
+        return Ok(ToDto(region));
+    }
+
+    // DELETE: api/regions/{id}
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete([FromRoute] Guid id)
+    {
+        var region = await regionRepository.DeleteAsync(id);
+
+        if (region is null)
+            return NotFound();
+
+        return NoContent();
+    }
+}
+
+
+
+
+
+#region region Controllers before refactoring to use repository pattern 
+
+
+
+/*
 [ApiController]
 [Route("api/[controller]")]
 
@@ -65,7 +174,7 @@ private static readonly Func<Region, RegionDto> ToDto = ToDtoExpression.Compile(
 
     // GET: api/Regions/{id} //getbyid WIITHOUT EXPRESSION TREES
     
-    /*[HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetById([FromRoute] Guid id)
     {
         // id is coming from the route, e.g., /api/regions/{id}
@@ -87,16 +196,16 @@ private static readonly Func<Region, RegionDto> ToDto = ToDtoExpression.Compile(
         };
 
         return Ok(regionDto);
-    }*/
+    }
 
 
 
 
 
 
-    // POST: api/Regions //create
+// POST: api/Regions //create
 
-    [HttpPost]
+[HttpPost]
     public async Task<IActionResult> Create([FromBody] AddRegionRequestDto addRegionRequestDto)
     {
         //json body is automatically deserialized into the addRegionRequestDto parameter
@@ -140,7 +249,7 @@ private static readonly Func<Region, RegionDto> ToDto = ToDtoExpression.Compile(
         await dbContext.SaveChangesAsync();
         return Ok(ToDto(region));// Domain → DTO GET BY ID USING EXPRESSION TREES
     }
-    /*  //update region WITHOUT EXPRESSION TREES
+      //update region WITHOUT EXPRESSION TREES
 
 [HttpPut("{id:guid}")]
 public async Task<IActionResult> Update(
@@ -171,7 +280,7 @@ public async Task<IActionResult> Update(
     };
 
     return Ok(regionDto);
-}*/
+}
 
 
 
@@ -193,7 +302,7 @@ public async Task<IActionResult> Update(
 
 
     //delete region WITHOUT EXPRESSION TREES
-  /*  [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}")]
 public async Task<IActionResult> Delete([FromRoute] Guid id)
 {
     var regionDomain = await dbContext.Regions.FirstOrDefaultAsync(r => r.Id == id);
@@ -207,11 +316,10 @@ public async Task<IActionResult> Delete([FromRoute] Guid id)
     await dbContext.SaveChangesAsync();
 
     return NoContent();   
+}
+
+
+
+}
 }*/
-
-
-
-
-
-}
-}
+#endregion

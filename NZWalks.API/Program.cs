@@ -1,6 +1,8 @@
 using NZWalks.API.Data;
 using Microsoft.EntityFrameworkCore;
-
+using NZWalks.API.Repositories;
+using NZWalks.API.DTOS.Regions;
+using NZWalks.API.Controllers;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -15,7 +17,7 @@ builder.Services.AddDbContext<NZWalksDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("NZWalksConnectionString")));
 
-
+builder.Services.AddScoped<IRegionRepository, SQLRegionRepository>();
 
 
 var app = builder.Build();
