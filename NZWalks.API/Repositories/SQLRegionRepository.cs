@@ -17,10 +17,10 @@ public class SQLRegionRepository : IRegionRepository
     // GET ALL
     public async Task<List<Region>> GetAllAsync()
     {
-        return await dbContext.Regions
-            .AsNoTracking()
+        return await dbContext.Regions //START QUREY TYPE OF IQueryable<Region>
+            .AsNoTracking() //AsNoTracking() is used to improve performance by disabling change tracking for the retrieved entities.
             .OrderBy(r => r.Name)
-            .ToListAsync();
+            .ToListAsync(); //RUN THE QUERY AND RETURN THE RESULT AS A LIST OF REGION OBJECTS
     }
 
     // GET BY ID

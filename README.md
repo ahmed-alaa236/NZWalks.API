@@ -18,6 +18,8 @@ RegionsController → NZWalksDbContext → Database
 RegionsController → IRegionRepository → SQLRegionRepository → NZWalksDbContext → Database
 ```
 
+
+
 - [RegionsController](NZWalks.API/Controllers/RegionsController.cs) receives `IRegionRepository` through constructor injection. It handles HTTP requests, maps request DTOs to domain models and selects the response status.
 - [IRegionRepository](NZWalks.API/Repositories/IRegionRepository.cs) defines five asynchronous operations on `Region` entities.
 - [SQLRegionRepository](NZWalks.API/Repositories/SQLRegionRepository.cs) runs EF Core queries through `NZWalksDbContext` and persists writes with `SaveChangesAsync()`.

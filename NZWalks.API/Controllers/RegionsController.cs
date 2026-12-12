@@ -5,7 +5,7 @@ using NZWalks.API.DTOS.Regions;
 using NZWalks.API.Models.Domain;
 using System.Linq.Expressions;
 using NZWalks.API.Repositories;
-
+using AutoMapper;
 
 namespace NZWalks.API.Controllers;
 
@@ -13,10 +13,21 @@ namespace NZWalks.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+
+
+
 public class RegionsController(
-    IRegionRepository regionRepository
-) : ControllerBase
+    IRegionRepository regionRepository , IMapper mapper
+) : ControllerBase //USING REPOSITORY PATTERN AND AUTOMAPPER
+
+
+
+
+
 {
+
+    #region REPLACE EXPRESSION TREES WITH AUTOMAPPER
+    /*
     private static readonly Expression<Func<Region, RegionDto>> // Expression tree to convert domain model to DTO
         ToDtoExpression = r => new RegionDto
         {
@@ -27,7 +38,11 @@ public class RegionsController(
         };
 
     private static readonly Func<Region, RegionDto> ToDto =
-        ToDtoExpression.Compile();
+        ToDtoExpression.Compile();*/
+    #endregion
+
+
+
 
     // GET: api/regions
     [HttpGet]
@@ -35,7 +50,7 @@ public class RegionsController(
     {
         var regions = await regionRepository.GetAllAsync();
 
-        var regionDtos = regions.Select(ToDto).ToList();
+        var regionDtos = mapper.Map<List<RegionDto>>(regions);
 
         return Ok(regionDtos);
     }
@@ -49,7 +64,7 @@ public class RegionsController(
         if (region is null)
             return NotFound();
 
-        return Ok(ToDto(region));
+        return Ok(mapper.Map<RegionDto>(region));
     }
 
     // POST: api/regions
@@ -66,7 +81,7 @@ public class RegionsController(
 
         await regionRepository.CreateAsync(region);
 
-        var dto = ToDto(region);
+        var dto = mapper.Map<RegionDto>(region);
 
         return CreatedAtAction(
             nameof(GetById),
@@ -93,7 +108,7 @@ public class RegionsController(
         if (region is null)
             return NotFound();
 
-        return Ok(ToDto(region));
+        return Ok(mapper.Map<RegionDto>(region));
     }
 
     // DELETE: api/regions/{id}
