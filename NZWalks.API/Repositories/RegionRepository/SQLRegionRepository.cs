@@ -2,13 +2,17 @@
 using Microsoft.EntityFrameworkCore;
 using NZWalks.API.Data;
 using NZWalks.API.Models.Domain;
+using NZWalks.API.Repositories.RegionRepository;
 
-namespace NZWalks.API.Repositories;
-
+namespace NZWalks.API.Repositories.RegionRepository;
+ // SQLRegionRepository class implements the IRegionRepository interface and provides methods for performing CRUD operations on Region entities using Entity Framework Core.
 public class SQLRegionRepository : IRegionRepository
 {
+
+    // Private field to hold the instance of NZWalksDbContext
     private readonly NZWalksDbContext dbContext;
 
+    // Constructor to inject the NZWalksDbContext dependency
     public SQLRegionRepository(NZWalksDbContext dbContext)
     {
         this.dbContext = dbContext;

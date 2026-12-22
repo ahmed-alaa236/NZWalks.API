@@ -4,8 +4,8 @@ using Microsoft.EntityFrameworkCore;
 using NZWalks.API.DTOS.Regions;
 using NZWalks.API.Models.Domain;
 using System.Linq.Expressions;
-using NZWalks.API.Repositories;
 using AutoMapper;
+using NZWalks.API.Repositories.RegionRepository;
 
 namespace NZWalks.API.Controllers;
 

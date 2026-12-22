@@ -1,5 +1,7 @@
 
 using AutoMapper;
+using NZWalks.API.DTOS.Waik;
+using NZWalks.API.DTOS.WaikDtos;
 using NZWalks.API.Models.Domain;
 using NZWalks.API.DTOS.Regions;
 
@@ -9,9 +11,13 @@ public class AutoMapperProfiles : Profile
 {
     public AutoMapperProfiles()
     {
-        CreateMap<Region, RegionDto>();
-        CreateMap<AddRegionRequestDto, Region>();
+        CreateMap<Region, RegionDto>().ReverseMap();
+        CreateMap<AddRegionRequestDto, Region>().ReverseMap();
+        CreateMap<UpdateRegionRequestDto, Region>().ReverseMap();
 
-        CreateMap<UpdateRegionRequestDto, Region>();
+
+        //walk mapping
+        CreateMap<Walk, WalkDto>().ReverseMap();
+        CreateMap<AddWalkRequestDto, Walk>().ReverseMap();
     }
 }
