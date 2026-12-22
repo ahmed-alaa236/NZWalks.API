@@ -19,7 +19,7 @@ public class SQLRegionRepository : IRegionRepository
     {
         return await dbContext.Regions //START QUREY TYPE OF IQueryable<Region>
             .AsNoTracking() //AsNoTracking() is used to improve performance by disabling change tracking for the retrieved entities.
-            .OrderBy(r => r.Name)
+            .OrderBy(r => r.Id) //ORDER THE RESULT BY ID
             .ToListAsync(); //RUN THE QUERY AND RETURN THE RESULT AS A LIST OF REGION OBJECTS
     }
 
@@ -62,17 +62,17 @@ public class SQLRegionRepository : IRegionRepository
     // DELETE
     public async Task<Region?> DeleteAsync(Guid id)
     {
-        var region = await dbContext.Regions
+        var existingRegion = await dbContext.Regions
             .FirstOrDefaultAsync(r => r.Id == id);
 
-        if (region is null)
+        if (existingRegion is null)
         {
             return null;
         }
 
-        dbContext.Regions.Remove(region);
+        dbContext.Regions.Remove(existingRegion);
         await dbContext.SaveChangesAsync();
 
-        return region;
+        return existingRegion;
     }
 }

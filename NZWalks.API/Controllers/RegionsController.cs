@@ -26,7 +26,7 @@ public class RegionsController(
 
 {
 
-    #region REPLACE EXPRESSION TREES WITH AUTOMAPPER
+   // REPLACE EXPRESSION TREES WITH AUTOMAPPER
     /*
     private static readonly Expression<Func<Region, RegionDto>> // Expression tree to convert domain model to DTO
         ToDtoExpression = r => new RegionDto
@@ -38,10 +38,10 @@ public class RegionsController(
         };
 
     private static readonly Func<Region, RegionDto> ToDto =
-        ToDtoExpression.Compile();*/
-    #endregion
+        ToDtoExpression.Compile();
 
 
+*/
 
 
     // GET: api/regions
@@ -111,28 +111,31 @@ public class RegionsController(
         return Ok(mapper.Map<RegionDto>(region));
     }
 
-    // DELETE: api/regions/{id}
+
+// DELETE: api/regions/{id}
     [HttpDelete("{id:guid}")]
-    public async Task<IActionResult> Delete([FromRoute] Guid id)
+public async Task<IActionResult> Delete([FromRoute] Guid id)
+{
+    var region = await regionRepository.DeleteAsync(id);
+
+    if (region is null)
     {
-        var region = await regionRepository.DeleteAsync(id);
-
-        if (region is null)
-            return NotFound();
-
-        return NoContent();
+        return NotFound();
     }
+
+    var dto = mapper.Map<RegionDto>(region);
+
+    return Ok(dto);
 }
-
-
+}
 
 
 
 #region region Controllers before refactoring to use repository pattern 
 
-
-
 /*
+
+
 [ApiController]
 [Route("api/[controller]")]
 
