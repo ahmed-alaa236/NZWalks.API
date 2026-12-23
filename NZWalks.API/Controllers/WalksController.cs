@@ -29,17 +29,37 @@ public class WalksController(
 
 
 
-        // POST: /api/walks
-        [HttpPost]
-        public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequestDto)
+    // POST: /api/walks
+    [HttpPost]
+
+    public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequestDto)
+    {
+        // imapper  DTO -> Domain
+        var walkDomain = mapper.Map<Walk>(addWalkRequestDto);
+
+        // add the walk to the database using the repository interface and save changes
+        walkDomain = await walkRepository.CreateAsync(walkDomain);
+
+        // Domain -> DTO
+        return Ok(mapper.Map<WalkDto>(walkDomain));
+    }
+        
+
+        //Get All
+        // GET: /api/walks
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
         {
-            // imapper  DTO -> Domain
-            var walkDomain = mapper.Map<Walk>(addWalkRequestDto);
+            var walksDomain = await walkRepository.GetAllAsync();
 
-            // add the walk to the database using the repository interface and save changes
-            walkDomain = await walkRepository.CreateAsync(walkDomain);
+            // using AutoMapper to map Domain -> DTO
+           // var walksDto = mapper.Map<List<WalkDto>>(walksDomain);
 
-            // Domain -> DTO
-            return Ok(mapper.Map<WalkDto>(walkDomain));
+            return Ok(mapper.Map<List<WalkDto>>(walksDomain)); //returning the WalkDto
         }
+
+
+
+
 }
+

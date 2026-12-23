@@ -1,4 +1,5 @@
 
+using Microsoft.EntityFrameworkCore;
 using NZWalks.API.Data;
 using NZWalks.API.Models.Domain;
 
@@ -26,4 +27,10 @@ public class SQLWalkRepository(NZWalksDbContext dbContext)
         return walk;
 
     }
+
+    public async Task<List<Walk>> GetAllAsync()
+    {
+         return await _dbContext.Walks.ToListAsync();
+    }
+
 }
