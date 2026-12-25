@@ -1,5 +1,6 @@
 
 using AutoMapper;
+using NZWalks.API.DTOS.Difficulty;
 using NZWalks.API.DTOS.Waik;
 using NZWalks.API.DTOS.WaikDtos;
 using NZWalks.API.Models.Domain;
@@ -18,6 +19,10 @@ public class AutoMapperProfiles : Profile
 
         //walk mapping
         CreateMap<Walk, WalkDto>().ReverseMap();
+
+
+
         CreateMap<AddWalkRequestDto, Walk>().ReverseMap();
+        CreateMap<Difficulty, DifficultyDto>().ReverseMap();
     }
 }

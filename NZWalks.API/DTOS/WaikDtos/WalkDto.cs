@@ -1,4 +1,6 @@
+using NZWalks.API.DTOS.Regions;
 using NZWalks.API.Models.Domain;
+using NZWalks.API.DTOS.Difficulty;
 
 
 namespace NZWalks.API.DTOS.WaikDtos;
@@ -14,7 +16,8 @@ public class WalkDto
     public string Description { get; set; } = string.Empty;
     public double LengthInKm { get; set; }
     public string? WalkImageUrl { get; set; }
-    public Guid DifficultyId { get; set; }
-    public Guid RegionId { get; set; }
+
+    public DifficultyDto Difficulty { get; set; } = null!;//already have id
+    public RegionDto Region { get; set; } = null!;
 
 }

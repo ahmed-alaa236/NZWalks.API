@@ -43,21 +43,37 @@ public class WalksController(
         // Domain -> DTO
         return Ok(mapper.Map<WalkDto>(walkDomain));
     }
-        
 
-        //Get All
-        // GET: /api/walks
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
+
+    //Get All
+    // GET: /api/walks
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var walksDomain = await walkRepository.GetAllAsync();
+
+        // using AutoMapper to map Domain -> DTO
+        // var walksDto = mapper.Map<List<WalkDto>>(walksDomain);
+
+        return Ok(mapper.Map<List<WalkDto>>(walksDomain)); //returning the WalkDto
+    }
+
+
+        [HttpGet("{id:guid}")]
+        public async Task<IActionResult> GetById([FromRoute] Guid id)
         {
-            var walksDomain = await walkRepository.GetAllAsync();
+            var walkDomain = await walkRepository.GetByIdAsync(id);
 
-            // using AutoMapper to map Domain -> DTO
-           // var walksDto = mapper.Map<List<WalkDto>>(walksDomain);
+            if (walkDomain == null)
+            {
+                return NotFound();// Return 404 Not Found if the walk with the specified ID does not exist
+            }
 
-            return Ok(mapper.Map<List<WalkDto>>(walksDomain)); //returning the WalkDto
+            // Domain -> DTO
+            //var walkDto = mapper.Map<WalkDto>(walkDomain);
+
+            return Ok(mapper.Map<WalkDto>(walkDomain));
         }
-
 
 
 

@@ -1,0 +1,7 @@
+namespace NZWalks.API.DTOS.Difficulty;
+
+public class DifficultyDto
+{
+    public Guid Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+}

@@ -6,4 +6,6 @@ public class Region
         public string Code { get; set; } = string.Empty;
         public string Name { get; set; } = string.Empty;
         public string? RegionImageUrl { get; set; }
+        // Navigation Properties
+        public ICollection<Walk> Walks { get; set; }
 }

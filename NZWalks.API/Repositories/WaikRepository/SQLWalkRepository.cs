@@ -18,7 +18,7 @@ public class SQLWalkRepository(NZWalksDbContext dbContext)
 
 
 
-
+//create
     public async Task<Walk> CreateAsync(Walk walk)
     {
         await _dbContext.Walks.AddAsync(walk);
@@ -27,10 +27,21 @@ public class SQLWalkRepository(NZWalksDbContext dbContext)
         return walk;
 
     }
-
+//get all
     public async Task<List<Walk>> GetAllAsync()
     {
-         return await _dbContext.Walks.ToListAsync();
+         return await _dbContext.Walks
+         .Include(w => w.Region) // Include the related Region entity
+        .Include(w => w.Difficulty) // Include the related Difficulty entity
+         .ToListAsync();
+    }
+//get by id
+    public async Task<Walk?> GetByIdAsync(Guid id)
+    {
+        return await _dbContext.Walks
+         .Include(w => w.Region) // Include the related Region entity
+        .Include(w => w.Difficulty) // Include the related Difficulty entity
+        .FirstOrDefaultAsync(w => w.Id == id);
     }
 
 }

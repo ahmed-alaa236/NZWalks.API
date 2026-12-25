@@ -12,7 +12,7 @@ public class Walk
         public Guid DifficultyId { get; set; }
         public Guid RegionId { get; set; }
 
-        // Navigation 
+        // Navigation Properties
         public Difficulty Difficulty { get; set; } = null!;
         public Region Region { get; set; } = null!;
 }
