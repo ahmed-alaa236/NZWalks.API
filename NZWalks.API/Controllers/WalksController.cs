@@ -41,8 +41,9 @@ public class WalksController(
         walkDomain = await walkRepository.CreateAsync(walkDomain);
 
         // Domain -> DTO
-        return Ok(mapper.Map<WalkDto>(walkDomain));
-    }
+        var walkDto = mapper.Map<WalkDto>(walkDomain);
+
+            return CreatedAtAction(nameof(GetById), new { id = walkDto.Id }, walkDto);    }
 
 
     //Get All
@@ -75,7 +76,37 @@ public class WalksController(
             return Ok(mapper.Map<WalkDto>(walkDomain));
         }
 
+       // PUT: /api/walks/{id}
+
+        [HttpPut("{id:guid}")]
+        public async Task<IActionResult> Update([FromRoute] Guid id, [FromBody] UpdateWalkRequestDto updateWalkRequestDto)
+        {
+            // DTO -> Domain
+            var walkDomain = mapper.Map<Walk>(updateWalkRequestDto);
+            var existingWalk = await walkRepository.UpdateAsync(id, walkDomain);// Call the repository to update the walk
+
+            if (existingWalk == null)//after update in repository if null then return not found
+            {
+                return NotFound();
+            }
 
 
+            // Domain -> DTO
+
+            return Ok(mapper.Map<WalkDto>(existingWalk));
+        }
+
+        [HttpDelete("{id:guid}")]
+        public async Task<IActionResult> Delete([FromRoute] Guid id)
+        {
+            var deletedWalk = await walkRepository.DeleteAsync(id);
+
+            if (deletedWalk == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(mapper.Map<WalkDto>(deletedWalk));
+        }
 }
 

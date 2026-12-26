@@ -24,5 +24,6 @@ public class AutoMapperProfiles : Profile
 
         CreateMap<AddWalkRequestDto, Walk>().ReverseMap();
         CreateMap<Difficulty, DifficultyDto>().ReverseMap();
+        CreateMap<UpdateWalkRequestDto, Walk>().ReverseMap();
     }
 }
